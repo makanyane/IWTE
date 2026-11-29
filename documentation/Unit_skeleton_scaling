@@ -1,4 +1,19 @@
+![IWTE banner](../IWTEgithub_images/IWTEbanner.jpg)
+# Unit Skeleton Scaling
+
 M2TW, RTW and RR have different methods of using and applying scaled skeletons/animations. 
 
 For modders dealing with the 'full' animations is different to dealing with packed and 'unpacked' animations which the game has applied scaling to.
 
+## M2TW battle map units (.mesh)
+
+model db does not have scaling of the mesh but descr_skeleton.txt can set scaling on the skeleton/anims  
+horses in vanilla have skeletons scaled at 1.12
+
+loading full .cas animations default and action via IWTE does not give the scaling info so  
+     <skeleton_scale>                                    1.12 
+should be manually added to the mesh_to_extract task file to get the animation to align with .mesh
+
+loading unpacked .cas animations together with the skeleton will automatically include the skeleton scale read from the skeleton 
+
+the unpacked .cas animations also have had the scale applied to them by the game when repacking from descr_skeleton.txt
